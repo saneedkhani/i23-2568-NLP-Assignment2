@@ -1,78 +1,64 @@
-# i23-2568 NLP Assignment 2 — Neural NLP Pipeline
+# Neural NLP Pipeline for Urdu: Embeddings, BiLSTM Tagging and a Transformer Classifier
 
-**Course:** CS-4063 Natural Language Processing — FAST NUCES  
-**Student:** i23-2568 | Section B  
-**Framework:** PyTorch (from scratch) — No HuggingFace, No Gensim  
+**Course:** CS-4063 Natural Language Processing, FAST-NUCES Islamabad
+**Student:** Saneed Ullah (i23-2568), Section DS-B
+**Framework:** PyTorch, implemented from scratch with no Hugging Face and no Gensim
 
+An end-to-end NLP pipeline on a **BBC Urdu news corpus**. It builds word representations from scratch, trains BiLSTM sequence taggers for part-of-speech (POS) and named-entity recognition (NER), and trains a Transformer encoder for news-topic classification.
 
----
+> **Note:** this repository currently holds **only this README**. The notebook (`i23-2568_Assignment2_DS-B.ipynb`), `report.pdf`, trained models and data files listed below are **not uploaded yet**. The full work is in the [Kaggle notebook](https://www.kaggle.com/code/saneedullah/nlp-assigment).
 
-## 📁 Repository Structure
-i23-2568-NLP-Assignment2/ <br>
-├── i23-2568_Assignment2_DS-B.ipynb   <br>
-├── report.pdf                        <br> 
-├── README.md <br>
-├── .gitignore <br>
- │ <br>
-├── embeddings/ <br>
-│   ├── tfidf_matrix.npy <br>
-│   ├── ppmi_matrix.npy <br>
-│   ├── embeddings_w2v.npy <br>
-│   └── word2idx.json <br>
-│
-├── models/ <br>
-│   ├── bilstm_pos.pt<br>
-│   ├── bilstm_ner.pt<br>
-│   └── transformer_cls.pt<br>
-│ <br>
-├── data/ <br>
-├── pos_train.conll <br>
-├── pos_test.conll <br>
-├── ner_train.conll <br>
-└── ner_test.conll  <br>
-    
----
+## Parts
 
-## ⚙️ Setup & Reproduction
+### Part 1: Word embeddings
+- **TF-IDF** term–document matrix
+- **PPMI** co-occurrence matrix
+- **Skip-gram Word2Vec**, trained from scratch in PyTorch
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/saneedkhani/i23-2568-NLP-Assignment2.git
-cd i23-2568-NLP-Assignment2
+### Part 2: Sequence labelling with BiLSTM
+- Bidirectional LSTM taggers for **POS tagging** and **NER**
+- Data in CoNLL format, evaluated with `conlleval`
+
+### Part 3: Transformer encoder
+- Transformer encoder built from scratch for **topic classification** of BBC Urdu articles, using the topic labels in `Metadata.json`
+
+## Planned repository layout
+
+```
+i23-2568-NLP-Assignment2/
+├── i23-2568_Assignment2_DS-B.ipynb   # full pipeline (Parts 1–3)
+├── report.pdf                        # write-up and results
+├── embeddings/
+│   ├── tfidf_matrix.npy
+│   ├── ppmi_matrix.npy
+│   ├── embeddings_w2v.npy
+│   └── word2idx.json
+├── models/
+│   ├── bilstm_pos.pt
+│   ├── bilstm_ner.pt
+│   └── transformer_cls.pt
+└── data/
+    ├── pos_train.conll
+    ├── pos_test.conll
+    ├── ner_train.conll
+    └── ner_test.conll
 ```
 
-### 2. Install Dependencies
-```bash
-pip install torch numpy scipy scikit-learn matplotlib seaborn conlleval
-```
+## Reproduce
 
-### 3. Required Input Files
-Place these files in your working directory before running:
-- `cleaned.txt` — Preprocessed BBC Urdu corpus (from Assignment 1)
-- `raw.txt` — Raw BBC Urdu corpus
-- `Metadata.json` — Article metadata with topic labels
+1. **Install dependencies**
 
-### 4. Run the Notebook
-Open `i23-2568_Assignment2_DS-B.ipynb` on **Kaggle** and attach the dataset `bbc-urdu-nlp`.  
-Run all cells top to bottom.
+   ```bash
+   pip install torch numpy scipy scikit-learn matplotlib seaborn conlleval
+   ```
 
----
+2. **Input files** (from Assignment 1):
+   - `cleaned.txt`: preprocessed BBC Urdu corpus
+   - `raw.txt`: raw BBC Urdu corpus
+   - `Metadata.json`: article metadata with topic labels
 
-## 📦 Parts Overview
+3. **Run** the notebook on **Kaggle** with the `bbc-urdu-nlp` dataset attached, and run all cells from top to bottom. It also runs locally if the input files are in the working directory.
 
-| Part | Topic | 
-|------|-------|
-| Part 1 | Word Embeddings (TF-IDF, PPMI, Skip-gram Word2Vec) | 
-| Part 2 | BiLSTM Sequence Labeling (POS + NER) | 
-| Part 3 | Transformer Encoder (Topic Classification) |
-| GitHub | Version Control |
+## Author
 
-
----
-
-## 🔗 Kaggle Notebook
-> Link: *(add after publishing](https://www.kaggle.com/code/saneedullah/nlp-assigment)*
-
----
-
-## 📋 Commit Convention
+**Saneed Ullah**, Data Science, FAST-NUCES Islamabad · [GitHub](https://github.com/saneedkhani) · [LinkedIn](https://www.linkedin.com/in/saneed-ullah-7596352a4)
